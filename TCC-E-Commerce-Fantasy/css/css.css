@@ -1,0 +1,163 @@
+*{
+	padding: 1px;
+	border-color:#FFFFFF;
+	/*padding: 0;
+	border: 0;*/
+}
+
+body {
+	font-family: Tahoma, Arial, Helvetica, sans-serif;
+	font-size: 11px; color:#333;
+	/*background-image:url(../img/bg_geral.gif); imagem de fundo do site*/
+	background:#DFDAFA;/*#F4F7FB; /*cor de fundo do site*/
+	background-repeat: repeat-x;
+	margin: 0 auto;
+
+	}
+#centralizar_site{
+	margin-top:0;
+	margin: 0 auto;
+	padding: 0;	
+/*	width:90%; */
+	width:800px; 
+	background: #fff;
+	}
+h1{
+	font-size: 14px;
+	}
+p{
+	padding: 5px 0;
+	}
+
+.borda{
+	background-color:#fff;
+	border: 1px ridge;
+	background-position:center;
+	
+	}	
+	
+/********************* LINKS *******************************/	
+.link{ color: #2D9AD2; text-decoration: none; font-size:14px	}
+.link_categorias{ color: #990000;  text-decoration: none;	}
+.link_categoria{ color: #00006C;  text-decoration: none;	}
+/********************* SITE  *******************************/	
+#topo_site {
+	background-color:#fff;
+	}
+	
+#rodape_site {
+	padding: 10px;
+	background-color: #F4F4F4;
+	background-image:url(../img/branco.gif);
+	background-repeat: repeat-x;
+	}
+
+#categorias_site {
+	width:140px;
+	padding:10px 10px 10px 10px;
+	background-color: #DDDCF8;
+	background-image:url(../img/branco.gif);
+	background-repeat: repeat-x;
+	
+	}
+
+#maisvendidos_site {
+	width:140px;
+	padding:10px 10px 10px 10px;	
+	background-image:url(../img/branco.gif);
+	background-color: #DDDCF8;
+	background-repeat: repeat-x;
+	
+	}
+/********************* LINKS *******************************/	
+
+.input {
+	background: #E4EDED;
+	border: 1px solid #CBDCDC;
+	margin: 1px 0px 1px 0px;
+	padding: 1px;
+	font-family:Arial, Helvetica, sans-serif; size:11px;
+}
+
+.input_bt {
+background-color:EBEFFA;
+}
+
+.input_busca {
+	background: #fff;
+	border: 1px #000;
+	margin: 0px 0px 8px 0px;
+	padding: 1px;
+	font-family:Arial, Helvetica, sans-serif; size:11px;
+}
+
+.input1 {
+	background: #E1DAFD;
+	border: 1px solid #CBDCDC;
+	margin: 0px 0px 8px 0px;
+	padding: 1px;
+	font-family:Arial, Helvetica, sans-serif; size:11px;
+}
+
+.input2{
+	background: #9691CA;
+	border: 1px solid #CBDCDC;
+	margin: 0px 0px 8px 0px;
+	padding: 1px;
+	font-family:Arial, Helvetica, sans-serif;
+	size:11px;
+	color:#FFFFFF;
+}
+
+.input_car {
+	background: #F5F5F5;
+	border: 1px solid #CBDCDC;
+	margin: 0px 0px 8px 0px;
+	padding: 1px;
+	font-family:Arial, Helvetica, sans-serif; size:11px;
+}
+
+.input_val {
+	background: #DDDCF8;
+	border: 1px solid #CBDCDC;
+	margin: 0px 0px 8px 0px;
+	padding: 1px;
+	font-family:Arial, Helvetica, sans-serif; size:11px;
+}
+
+<!--LAYUOT FRETE-->
+form {margin: 1px 1px 0;}
+form fieldset {
+float: left;
+padding: 0 20px 10px;
+background: #e5e5e5;
+border-style: solid;
+border-width: 1px 2px 2px 1px;
+border-color: #AAA;
+}
+form legend {
+margin-bottom: 15px;
+padding: 5px 10px;
+background: #F5F5F5;
+border-style: solid;
+border-width: 1px 2px 2px 1px;
+border-color: #AAA;
+font-weight: bold;
+}
+form p {
+float: left;
+clear: both;
+margin: 0;
+}
+form label {
+float: left;
+clear: left;
+display: block;
+width: 120px;
+height: 30px;
+margin-right: 5px;
+padding-top: 3px;
+cursor: pointer;
+text-align: right;
+color: #C00;
+}

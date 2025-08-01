@@ -1,0 +1,66 @@
+body {
+	margin-left: 0px;
+	margin-top: 0px;
+	margin-right: 0px;
+	margin-bottom: 0px;
+	background-color:#FFCC33;
+	background-image: url(../includes/bg400.jpg);
+    background-repeat: repeat-x;
+    background-position: 0px 0px; 
+	text-align:center
+
+}
+
+#rodape {
+	PADDING-RIGHT: 0px;
+	PADDING-LEFT: 0px;
+    PADDING-BOTTOM: 0px; 
+
+}
+#titulo {
+font-family: Verdana, Arial, Helvetica, sans-serif; color:#003366; font-size:25px
+
+
+}
+.post {	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color: #006699;
+}
+.respostas {	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color: #555555;
+}
+.topicos {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	color: #006699;
+	font-weight: bold;
+}
+.usuario {	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color: #F90000;
+}
+
+#table#alter td {background:#F0F9FF;}
+#table#alter tr.resp td {background:#FCFCFC;}
+table.bordasimples {border-collapse: collapse;}
+table.bordasimples tr td {border:1px solid #888888;}
+
+.style3 {	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color: #006699;
+}
+.style4 {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	color: #006699;
+	font-weight: bold;
+}
+.regras {	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	color: #555555;
+}
+.titulos {font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 11px; color: #006699; font-weight: bold; }
+.azul {font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 11px; color: #006699; font-weight: bold; }
+.branco {font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 11px; color: #ffffff; font-weight: bold; }
+-->

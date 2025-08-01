@@ -1,0 +1,79 @@
+/* CSS Document */
+*{/*universal*/
+	padding: 1px;
+	border-color:#FFFFFF;
+}
+
+body {
+	background: #DFDAFA; /*cor de fundo do site*/
+	}
+
+p{
+font-family: "Courier New", Courier, monospace;
+font-size:12px;
+color: #333333;
+}
+
+/*-----------------------------------clases------------------------------------*/
+
+.news {/*bordas da legenda fildset do cadastro*/
+font-family: Geneva, Arial, Helvetica, sans-serif;
+font-size:12px;
+color:#fff;
+padding:2px 5px;
+font-weight:bold;
+letter-spacing:5px;
+text-align:center;
+background-color: #9691CA;/*#0d90d7;*/
+border:1px solid #036;
+	}
+
+.botao {/*botão do cadastro*/
+font-family: Arial, Helvetica, sans-serif;
+font-size:12pxbold;
+background-color:#9691CA;/*#0d90d7;*/
+margin:20p;
+color:#fff;
+font-weight:x 0 5px 5px;
+margin-right:auto;
+	}
+.rot{/*para text e label*/
+	position: relative;
+	left: 40px;
+	font:Verdana, Arial, Helvetica, sans-serif;
+	color: #000066;
+	font-style: oblique;
+	border: 2px;
+	}
+	
+.rot1{/*para text e label*/
+	position: relative;
+	left:40px;
+	font:Verdana, Arial, Helvetica, sans-serif;
+	color: #000066;
+	}
+
+.rot_car{/*para text e label*/
+	position: relative;
+	left:20px;
+	font:Verdana, Arial, Helvetica, sans-serif;
+	color: #000066;
+	}
+	
+.input_cad{
+	position:absolute;
+	left: 279px;
+	background-color: #E6E4F1;/*#ffc;/*#FF0000*/
+	padding: 1px;
+	}
+
+.input_log{
+	position:relative;
+	left: 2px;
+	background-color: #E6E4F1;/*#ffc;/*#FF0000*/
+	padding: 1px;
+	}
+
+/********************* LINKS *******************************/	
+.link{ color: #2D9AD2; text-decoration: none; font-size:14px	}
+.link_categorias{ color: #990000;  text-decoration: none;	}

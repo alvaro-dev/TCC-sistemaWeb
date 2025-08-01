@@ -1,0 +1,759 @@
+<? 	
+session_start();
+
+include ("includes/conexao.php"); 
+$selecionado = $_GET['categ_cod'];
+
+include ("includes/configpag.php");
+?>
+
+<link href="css/css.css" rel="stylesheet" type="text/css" />
+
+<script>
+function TestaSenha(valor) {
+var d = document.getElementById('seguranca');
+ERaz = /[a-z]/;
+ERAZ = /[A-Z]/;
+ER09 = /[0-9]/;
+ERxx = /[@!#$%&*+=?|-]/;
+
+if(valor.length == ''){
+d.innerHTML = '';
+} else {
+if(valor.length < 5){
+d.innerHTML = '<img src=img/baixa.jpg> BAIXA';
+} else {
+if(valor.length > 7 && valor.search(ERaz) != -1 && valor.search(ERAZ) != -1 && valor.search(ER09) != -1 || valor.length > 7 && valor.search(ERaz) != -1 && valor.search(ERAZ) != -1 && valor.search(ERxx) || valor.length > 7 && valor.search(ERaz) != -1 && valor.search(ERxx) != -1 && valor.search(ER09) || valor.length > 7 && valor.search(ERxx) != -1 && valor.search(ERAZ) != -1 && valor.search(ER09)){
+d.innerHTML = '<img src=img/alta.jpg> ALTA';
+} else {
+if(valor.search(ERaz) != -1 && valor.search(ERAZ) != -1 || valor.search(ERaz) != -1 && valor.search(ER09) != -1 || valor.search(ERaz) != -1 && valor.search(ERxx) != -1 ||valor.search(ERAZ) != -1 && valor.search(ER09) != -1 ||valor.search(ERAZ) != -1 && valor.search(ERxx) != -1 ||valor.search(ER09) != -1 && valor.search(ERxx) != -1){
+d.innerHTML = '<img src=img/media.jpg> MÉDIA';
+} else {
+d.innerHTML = '<img src=img/baixa.jpg> BAIXA';
+}
+}
+}
+}
+}
+
+//###################################################################################
+</script>
+
+<script language="javascript">
+//Input somente numeros usado: onkeypress="return campo_numerico(event)" 
+function campo_numerico(evt)
+{
+         var charCode = (evt.which) ? evt.which : event.keyCode;
+         if (charCode > 31 && (charCode < 48 || charCode > 57))
+            return false;
+         return true;
+}
+//Mascaras Uso: onkeyup="mascara(this.value, this.id, '####.##.##.#######-#/#', event)"
+function mascara(valor, id, mascara, evento){
+//inicializa a variavel que vai conter o valor final
+	var valorFinal = "";
+//verifica o que foi digitada para que seja verificado se é somente números ou não
+	var tecla = evento.keyCode;
+//manetem o tamanho original do campo sem retirar a máscara
+	var valorOriginal = valor;
+//inicializa um array com todos os caracteres que serão retirado
+	var arrNaoPermitidos = new Array("-", ".", "/", "\\", "|", "(", ")", ":", " ");
+//retira qualquer máscatra que já tenho sido colocada
+	for(i1=0;i1<valor.length;i1++)
+	{
+		for(i2=0;i2<arrNaoPermitidos.length;i2++)
+		{
+			if(valor.charAt(i1) == arrNaoPermitidos[i2])
+			{
+				valor = valor.toString().replace( arrNaoPermitidos[i2], "" );
+			}
+		}
+	}
+//verifica se foi precionado o backspae
+	if(tecla != 8)
+	{
+//verifica se já não ultrapassou o tamanha máximo da máscara
+		if(mascara.length >= valorOriginal.length)
+		{
+//loop em cima do valor do campo sem a máscara
+			jaTemMascara = false;
+			for(i=0;i<valor.length;i++)
+			{
+//verifica se a string já recebeu alguma máscara ou não
+			if(jaTemMascara == false)
+			{
+//verifica se o tipo da entrada de dados tem que ser némerica
+				if(mascara.charAt(i) == "#")
+				{
+//verifica se foi digitado somente números
+				if(((tecla > 95) && (tecla < 106)) || ((tecla > 47) && (tecla < 58)) || tecla == 9 || tecla == 16)
+				{
+//0 = 96 ou 48
+//1 = 97 ou 49
+//2 = 98 ou 50
+//3 = 99 ou 51
+//4 = 100 ou 52
+//5 = 101 ou 53
+//6 = 102 ou 54
+//7 = 103 ou 55
+//8 = 104 ou 56
+//9 = 105 ou 57
+//tecla == 9 = tab
+					valorFinal = valorFinal+ valor.charAt(i);
+				}
+				else//se não foi digitado um número é retirado o caracter da string
+				{
+					valorFinal = valorOriginal.substring(0, valorOriginal.length -1);
+				}
+			}
+			else if(mascara.charAt(i) == "@")//verifica se o tipo da entrada é qualquer caracter
+			{
+				valorFinal = valorFinal+ valor.charAt(i);
+			}
+			else//se não for quelaquer caracter é algum elemento da máscara
+			{
+//verifica se o próxima depois da máscara é númerica 
+			if(mascara.charAt(i + 1) == "#")
+			{
+//verifica se foi digitado somente números
+				if(((tecla > 95) && (tecla < 106)) || ((tecla > 47) && (tecla < 58)) || tecla == 9 || tecla == 16)
+				{
+//0 = 96 ou 48
+//1 = 97 ou 49
+//2 = 98 ou 50
+//3 = 99 ou 51
+//4 = 100 ou 52
+//5 = 101 ou 53
+//6 = 102 ou 54
+//7 = 103 ou 55
+//8 = 104 ou 56
+//9 = 105 ou 57
+//tecla == 9 = tab
+					valorFinal = valorFinal + mascara.charAt(i + jaTemMascara)+ valor.charAt(i);
+					jaTemMascara = jaTemMascara + 1;
+				}
+				else//se não foi digitado um número é retirado o caracter da string
+				{
+					valorFinal = valorOriginal.substring(0, valorOriginal.length -1);
+				}
+			}
+			else// se não é númerico então pode ser qualuqer caracter
+			{
+				valorFinal = valorFinal + mascara.charAt(i + jaTemMascara)+ valor.charAt(i);
+				jaTemMascara = jaTemMascara + 1;
+			}
+		}
+	}
+	else//else da verificação da máscara
+	{
+//verifica se foi digitado somente números
+	if(mascara.charAt(i + jaTemMascara) == "#")
+	{
+//verifica se foi digitado somente números
+		if(((tecla > 95) && (tecla < 106)) || ((tecla > 47) && (tecla < 58)) || tecla == 9 || tecla == 16)
+		{
+//0 = 96 ou 48
+//1 = 97 ou 49
+//2 = 98 ou 50
+//3 = 99 ou 51
+//4 = 100 ou 52
+//5 = 101 ou 53
+//6 = 102 ou 54
+//7 = 103 ou 55
+//8 = 104 ou 56
+//9 = 105 ou 57
+//tecla == 9 = tab
+			valorFinal = valorFinal+ valor.charAt(i);
+		}
+		else//se não foi digitado um número é retirado o caracter da string
+		{
+			valorFinal = valorOriginal.substring(0, valorOriginal.length -1);
+		}
+	}
+	else if(mascara.charAt(i + jaTemMascara) == "@")//verifica se o tipo da entrada é qualquer caracter
+	{
+		valorFinal = valorFinal+ valor.charAt(i);
+	}
+	else
+	{
+//verifica se foi digitado somente números
+		if(mascara.charAt(i + jaTemMascara +1) == "#")
+	{
+//verifica se foi digitado somente números
+		if(((tecla > 95) && (tecla < 106)) || ((tecla > 47) && (tecla < 58)) || tecla == 9 || tecla == 16)
+		{
+//0 = 96 ou 48
+//1 = 97 ou 49
+//2 = 98 ou 50
+//3 = 99 ou 51
+//4 = 100 ou 52
+//5 = 101 ou 53
+//6 = 102 ou 54
+//7 = 103 ou 55
+//8 = 104 ou 56
+//9 = 105 ou 57
+//tecla == 9 = tab
+			valorFinal = valorFinal + mascara.charAt(i + jaTemMascara)+ valor.charAt(i);
+			jaTemMascara = jaTemMascara + 1;
+		}
+		else//se não foi digitado um número é retirado o caracter da string
+		{
+			valorFinal = valorOriginal.substring(0, valorOriginal.length -1);
+		}
+	}
+	else// se não é númerico então pode ser qualuqer caracter
+	{
+		valorFinal = valorFinal + mascara.charAt(i + jaTemMascara)+ valor.charAt(i);
+		jaTemMascara = jaTemMascara + 1;
+	}
+	}
+	}//fim da verificação da máscara
+	}
+}
+else
+{
+	valorFinal = valorOriginal.substring(0, mascara.length);
+}//final da verificação do tamanha máximo da string
+}
+else
+{
+//valorFinal = valorOriginal.substring(0, valorOriginal.length -1)
+	valorFinal = valorOriginal.substring(0, valorOriginal.length);
+}//final da verificação do backspace
+	document.getElementById(id).value = valorFinal;
+}
+</script>
+
+<script language="javascript">
+	function validaform(){
+		if(document.form.nome_razao.value == "" ){
+			alert("Campo nome está em branco. Favor preencher!");
+			document.form.nome_razao.focus();
+			document.form.nome_razao.style.border = "1px solid red";
+			return false;
+		}		
+		else if(document.form.cpf_cnpj.value == ""){
+				alert("O campo contendo o cpf é um campo obrigatório e deve ser preenchido.");
+				document.form.cpf_cnpj.focus();
+				document.form.cpf_cnpj.style.border = "1px solid red";
+				return false;
+		}
+		else if(document.form.cpf_cnpj.value.length < 14){
+				alert("CPF incompleto. Favor preencher o CPF corretamente");
+				document.form.cpf_cnpj.focus();
+				document.form.cpf_cnpj.style.border = "1px solid red";
+				return false;
+		}
+		else if(document.form.cpf_cnpj.value.length >= 14){
+				
+			var cpf = document.form.cpf_cnpj.value;
+   			var filtro = /^\d{3}.\d{3}.\d{3}-\d{2}$/i;
+   			if(!filtro.test(cpf))
+			{
+     			window.alert("CPF inválido. Tente novamente.");
+				document.form.cpf_cnpj.value = "";
+				document.form.cpf_cnpj.focus();
+	 			return false;
+   			}
+   
+   			cpf = remove(cpf, ".");
+   			cpf = remove(cpf, "-");
+    
+   			if(cpf.length != 11 || cpf == "00000000000" || cpf == "11111111111" ||
+	  			cpf == "22222222222" || cpf == "33333333333" || cpf == "44444444444" ||
+	  			cpf == "55555555555" || cpf == "66666666666" || cpf == "77777777777" ||
+	  			cpf == "88888888888" || cpf == "99999999999"){
+	  			window.alert("CPF inválido. Tente novamente.");
+				document.form.cpf_cnpj.value = "";
+				document.form.cpf_cnpj.focus();
+	  			return false;
+   			}
+   			soma = 0;
+   			for(i = 0; i < 9; i++)
+   	 			soma += parseInt(cpf.charAt(i)) * (10 - i);
+   			resto = 11 - (soma % 11);
+   			if(resto == 10 || resto == 11)
+		 		resto = 0;
+   			if(resto != parseInt(cpf.charAt(9)))
+			{
+	 			window.alert("CPF inválido. Tente novamente.");
+				document.form.cpf_cnpj.value = "";
+				document.form.cpf_cnpj.focus();
+				return false;
+   			}
+   			soma = 0;
+   			for(i = 0; i < 10; i ++)
+	 			soma += parseInt(cpf.charAt(i)) * (11 - i);
+   			resto = 11 - (soma % 11);
+   			if(resto == 10 || resto == 11)
+	 			resto = 0;
+   			if(resto != parseInt(cpf.charAt(10)))
+			{
+     			window.alert("CPF inválido. Tente novamente.");
+				document.form.cpf_cnpj.value = " ";
+				document.form.cpf_cnpj.focus();
+	 			return false;
+   			}
+   			<!--window.alert("<<<<<< CPF válido >>>>>>.");-->
+		}
+		if(document.form.ie_rg.value == ""){
+				alert("O campo contendo o RG é um campo obrigatório e deve ser preenchido.");
+				document.form.ie_rg.focus();
+				document.form.ie_rg.style.border = "1px solid red";
+				return false;
+		}
+		if(document.form.ie_rg.value.length < 11){
+				alert("RG inválido. Favor preencher um RG válido");
+				document.form.ie_rg.focus();
+				document.form.ie_rg.style.border = "1px solid red";
+				return false;
+		}
+		if(document.form.datanascimento.value == ""){
+				alert("O campo contendo a Data de Nascimento é um campo obrigatório e deve ser preenchido.");
+				document.form.datanascimento.focus();
+				document.form.datanascimento.style.border = "1px solid red";
+				return false;
+		}
+		if(document.form.datanascimento.value.length < 10){
+				alert("Data inválido. Favor preencher uma data válido");
+				document.form.datanascimento.focus();
+				document.form.datanascimento.style.border = "1px solid red";
+				return false;
+		}
+		
+		
+		
+		
+		
+		
+		
+		
+		if(document.form.datanascimento.value.length < 10){
+				var formatoValido = /^d{2}/d{2}/d{4}$/; 
+    			var valido = false;
+    			if(!formatoValido.test(document.form.datanascimento.value))
+      			alert("A data está no formato errado. Por 
+         				favor corrija.");
+    			else{
+      				var dia = document.form.datanascimento.value.split("/")[0];
+      				var mes = document.form.datanascimento.value.split("/")[1];
+      				var ano = document.form.datanascimento.value.split("/")[2];
+      				var MyData = new Date(ano, mes - 1, dia);
+      				if((MyData.getMonth() + 1 != mes)||
+         				(MyData.getDate() != dia)||
+         				(MyData.getFullYear() != ano))
+        			alert("Valores inválidos para o dia, mês ou 
+               				ano. Por favor corrija.");
+							return false;
+		}
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		if(document.form.email_acesso.value == ""){
+				alert("O campo contendo o seu Email é um campo obrigatório e deve ser preenchido.");
+				document.form.email_acesso.focus();
+				document.form.email_acesso.style.border = "1px solid red";
+				return false;
+				
+		}
+		if(document.form.email_acesso.value != ""){
+				var filtro=/^.+@.+\..{2,3}$/;
+				if (filtro.test(document.form.email_acesso.value) == false) {
+				alert("O e-mail informado não é válido");
+				document.form.email_acesso.focus();
+				document.form.email_acesso.style.border = "1px solid red";
+				return false;}
+				
+		}
+		if(document.form.email_acesso2.value == ""){
+				alert("O campo contendo a confrimação do seu email é um campo obrigatório e deve ser preenchido.");
+				document.form.email_acesso2.focus();
+				document.form.email_acesso2.style.border = "1px solid red";
+				return false;
+		}
+		if(document.form.email_acesso2.value != ""){
+				var filtro=/^.+@.+\..{2,3}$/;
+				if (filtro.test(document.form.email_acesso2.value) == false) {
+				alert("O e-mail informado não é válido");
+				document.form.email_acesso2.focus();
+				document.form.email_acesso2.style.border = "1px solid red";
+				return false;}
+				
+		}
+		if (document.form.email_acesso.value != document.form.email_acesso2.value){
+				alert("A confirmação do email está incorreta.");
+				document.form.email_acesso2.value = "";
+				document.form.email_acesso2.focus();
+				return false;
+		}
+		if (document.form.email_secundario.value == ""){
+				alert("O campo de email secundário é de preenchimento obrigatório. Favor preencher");
+				document.form.email_secundario.value = "";
+				document.form.email_secundario.focus();
+				return false;
+		}
+		if(document.form.email_secundario.value != ""){
+				var filtro=/^.+@.+\..{2,3}$/;
+				if (filtro.test(document.form.email_secundario.value) == false) {
+				alert("O e-mail informado não é válido");
+				document.form.email_secundario.focus();
+				document.form.email_secundario.style.border = "1px solid red";
+				return false;}
+				
+		}
+		if(document.form.senha.value == ""){
+				alert("O campo contendo a definição de sua Senha é um campo obrigatório e deve ser preenchido.");
+				document.form.senha.focus();
+				document.form.senha.style.border = "1px solid red";
+				return false;
+		}
+		if(document.form.senha.value.length < 6){
+				alert("A senha deverá conter no mínimo 6 digitos.");
+				document.form.senha.focus();
+				document.form.senha.style.border = "1px solid red";
+				return false;
+		}
+		if(document.form.senha2.value == ""){
+				alert("O campo contendo a confrimação de sua senha é um campo obrigatório e deve ser preenchido.");
+				document.form.senha2.focus();
+				document.form.senha2.style.border = "1px solid red";
+				return false;
+		}
+		if(document.form.senha2.value.length < 6){
+				alert("A senha deverá conter no mínimo 6 digitos.");
+				document.form.senha.focus();
+				document.form.senha.style.border = "1px solid red";
+				return false;
+		}
+		if (document.form.senha.value != document.form.senha2.value){
+				alert("A confirmação da senha está incorreta.");
+				document.form.senha.value = "";
+				document.form.senha2.value = "";
+				document.form.senha.focus();
+				return false;
+		}
+		if(document.form.endereco.value == ""){
+				alert("O campo contendo o seu Endereço é um campo obrigatório e deve ser preenchido.");
+				document.form.endereco.focus();
+				document.form.endereco.style.border = "1px solid red";
+				return false;
+		}
+		if(document.form.numero.value == ""){
+				alert("O campo contendo o Numero é um campo obrigatório e deve ser preenchido.");
+				document.form.numero.focus();
+				document.form.numero.style.border = "1px solid red";
+				return false;
+		}
+		if(document.form.bairro.value == ""){
+				alert("O campo contendo o Bairro é um campo obrigatório e deve ser preenchido.");
+				document.form.bairro.focus();
+				document.form.bairro.style.border = "1px solid red";
+				return false;
+		}
+		if(document.form.cidade.value == ""){
+				alert("O campo contendo a Cidade é um campo obrigatório e deve ser preenchido.");
+				document.form.cidade.focus();
+				document.form.cidade.style.border = "1px solid red";
+				return false;
+		}
+		if(document.form.estado.value == ""){
+				alert("O campo contendo o Estado é um campo obrigatório e deve ser preenchido.");
+				document.form.estado.focus();
+				document.form.estado.style.border = "1px solid red";
+				return false;
+		}
+		if(document.form.cep.value == ""){
+				alert("O campo contendo o Cep é um campo obrigatório e deve ser preenchido corretamente.");
+				document.form.cep.focus();
+				document.form.cep.style.border = "1px solid red";
+				return false;
+		}
+		if(document.form.cep.value.length < 9){
+				alert("Cep inválido. Preencha um CEP válido");
+				document.form.cep.focus();
+				document.form.cep.style.border = "1px solid red";
+				return false;
+		}
+		if(document.form.telefone_1.value == ""){
+				alert("O campo contendo o Telefone é um campo obrigatório e deve ser preenchido corretamente.");
+				document.form.telefone_1.focus();
+				document.form.telefone_1.style.border = "1px solid red";
+				return false;
+		}
+		if(document.form.telefone_1.value.length < 13){
+				alert("Telefone inválido. Preencha um Telefone válido");
+				document.form.telefone_1.focus();
+				document.form.telefone_1.style.border = "1px solid red";
+				return false;
+		}
+		return true;
+	}
+
+ function remove(str, sub) {
+   i = str.indexOf(sub);
+   r = "";
+   if (i == -1) return str;
+   r += str.substring(0,i) + remove(str.substring(i + sub.length), sub);
+   return r;
+ }
+ 
+<!--onsubmit="return validarData(this.data)"-->
+ function validarData(data){
+    var formatoValido = /^d{2}/d{2}/d{4}$/; 
+    var valido = false;
+    if(!formatoValido.test(data.value))
+      alert("A data está no formato errado. Por 
+         favor corrija.");
+    else{
+      var dia = data.value.split("/")[0];
+      var mes = data.value.split("/")[1];
+      var ano = data.value.split("/")[2];
+      var MyData = new Date(ano, mes - 1, dia);
+      if((MyData.getMonth() + 1 != mes)||
+         (MyData.getDate() != dia)||
+         (MyData.getFullYear() != ano))
+        alert("Valores inválidos para o dia, mês ou 
+               ano. Por favor corrija.");
+      else
+        valido = true;
+    }
+    if(valido == false){
+      data.focus();
+      data.select();
+    }
+    return valido;
+  }
+</script>
+
+<script src="web-classes/func_padrao.js"></script>
+<script src="web-classes/ajax.js"></script>
+</head>
+
+<body>
+<div id="centralizar_site">
+
+<table width="100%" border="0"  cellpadding="0" cellspacing="5">
+  <tr>
+    <td colspan="3" scope="row"><? 	include ("includes/topo.php"); ?></td>
+  </tr>
+  <tr>
+    <td width="180" valign="top" scope="row"><? 	include ("includes/categorias.php"); ?></td>
+    <td>
+  <!--- *** Resultado *** --->  
+ <form name="form" action="enviar_cadastro.php" method="post" enctype="multipart/form-data" 
+  onsubmit="return validaform()">   
+	  <h1>    Cadastro de novo cliente     </h1>
+      <table width="100%" border="0" cellpadding="0" cellspacing="0" class="texto">
+  <tr>
+    <td height="357" >Preencha o formul&aacute;rio abaixo com seus dados corretamente.<br />
+        <br />
+      Aten&ccedil;&atilde;o: os campos em <strong class="titulo_menor">NEGRITO</strong> s&atilde;o de preenchimento obrigat&oacute;rio e essenciais para processarmos o envio do seu futuro pedido.<br />
+      <br />
+      <table width="100%" border="0" align="center" cellpadding="2" cellspacing="0">
+        <tr>
+          <td class="tabelaproduto"><strong>Dados do Cadastro</strong></td>
+        </tr>
+        <tr>
+          <td height="3"></td>
+        </tr>
+      </table>
+      <table width="100%" border="0" cellspacing="2" cellpadding="0">
+        <tr>
+          <td width="69" height="19"><strong>
+            <div id="nome" name="nome">Nome:</div>
+          </strong></td>
+          <td colspan="2"><strong><font color="#003366">
+            <input name="nome_razao" type="text" class="input" id="razao" size="40" />
+          </font></strong></td>
+          </tr>
+        <tr>
+          <td><strong>
+            <div id="pessoa" name="pessoa">CPF:</div>
+          </strong> </td>
+          <td colspan="2"><input name="cpf_cnpj" type="text" class="input" id="cpf_cnpj" size="14" maxlength="14" onKeyUp="mascara(this.value, this.id, '###.###.###-##', event)"/>          </td>
+          </tr>
+        <tr>
+          <td><strong>
+            <div id="registro" name="registro">RG:</div>
+          </strong> </td>
+          <td colspan="2"><input name="ie_rg" type="text" class="input" id="ie_rg" size="11" maxlength="11" onKeyUp="mascara(this.value, this.id, '###.###.###', event)" />
+		  </td>
+        </tr>
+        <tr>
+          <td height="18">Data Nascimento: </td>
+          <td colspan="2"><input name="datanascimento" type="text" class="input" id="datanascimento" size="10" maxlength="10" onKeyUp="mascara(this.value, this.id, '##/##/####', event)"/>
+            &nbsp;dd/mm/yyyy </td>
+          </tr>
+        <tr>
+          <td height="-1"><b>Email:<font color="#FF0000"> </font></b> </td>
+          <td colspan="2"><strong><font color="#003366">
+            <input name="email_acesso" type="text" class="input" id="email_acesso" size="50" />
+          </font></strong> </td>
+          </tr>
+        <tr>
+          <td height="2"><b>Repita o Email: </b></td>
+          <td colspan="2"><strong><font color="#003366">
+            <input name="email_acesso2" type="text" class="input" id="email_acesso2" size="50" />
+          </font></strong> </td>
+          </tr>
+        <tr>
+          <td height="-1"><b>Email Secund&aacute;rio:<font color="#FF0000"> </font></b> </td>
+          <td colspan="2"><strong><font color="#003366">
+            <input name="email_secundario" type="text" class="input" id="email_secundario" size="50" />
+          </font></strong></td>
+          </tr>
+        <tr>
+          <td height="2" colspan="3">&nbsp;</td>
+        </tr>
+        <tr>
+          <td height="0" colspan="3"><input <?=$check_marcado?> name="flagEnviarPromocao" type="checkbox" class="input" id="email" value="S" />
+              <strong class="titulo_menor">Sim, desejo receber promo&ccedil;&otilde;es e novidades.</strong> </td>
+        </tr>
+        <tr>
+          <td height="-1" colspan="3"><br />
+            Cadastre abaixo uma senha para acompanhar seus pedidos, confirmar o pagamento e fazer novas compras. Ela ser&aacute; de uso pessoal e caso voc&ecirc; a esque&ccedil;a poder&aacute; recuper&aacute;-la posteriormente.<br />          </td>
+        </tr>
+        <tr>
+          <td height="18"><strong class="titulo_menor">Senha:</strong></td>
+          <td width="154"><input name="senha" type="password" class="input" id="senha" size="25" maxlength="15" onKeyUp="TestaSenha(this.value);"></td>
+          <td width="189"><div align="left"><div  id='seguranca'></div></div>            </td>
+        </tr>
+        <tr>
+          <td height="18"><strong class="titulo_menor">Repita a Senha: </strong></td>
+          <td><input name="senha2" type="password" class="input" id="senha2"  size="25" maxlength="15" />          </td>
+          <td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td height="18"><strong class="titulo_menor">Dica de Senha: </strong></td>
+          <td colspan="2"><input name="dica_senha" type="text" class="input" id="dica_senha" size="35" maxlength="55" />          </td>
+          </tr>
+      </table>
+      <strong><font color="#003366"><br />
+        <br />
+        </font></strong> <strong><font color="#003366"><br />
+          </font></strong>
+      <table width="100%" border="0" align="center" cellpadding="2" cellspacing="0">
+        <tr>
+          <td class="tabelaproduto"><strong>Dados do Endere&ccedil;o de Entrega</strong></td>
+        </tr>
+        <tr>
+          <td height="2"></td>
+        </tr>
+      </table>
+      <strong><font color="#003366"> <br />
+        </font></strong>Agora preencha o fomul&aacute;rio abaixo com seu endere&ccedil;o de entrega. Aten&ccedil;&atilde;o: os campos em <strong class="titulo_menor">NEGRITO</strong> s&atilde;o de preenchimento obrigat&oacute;rio e essenciais para processarmos o envio do seu futuro pedido. Ap&oacute;s preencher todo o formul&aacute;rio, clique em &quot;<strong>Continuar</strong>&quot; e siga para o fechamento do seu pedido onde voc&ecirc; escolher&aacute; a forma de pagamento.<strong><font color="#003366"><br />
+          <br />
+          <br />
+          </font></strong>
+      <table width="100%" border="0" cellpadding="0" cellspacing="4" class="texto">
+        <tr>
+          <td width="20%"><strong>Endere&ccedil;o: </strong></td>
+          <td width="80%"><strong><font color="#003366">
+            <input name="endereco" type="text" class="input" id="endereco" size="50" />
+          </font></strong> </td>
+        </tr>
+        <tr>
+          <td width="20%"><strong>N&uacute;mero: </strong> </td>
+          <td width="80%"><strong><font color="#003366">
+            <input name="numero" type="text" class="input" id="numero" size="5" onKeyUp="mascara(this.value, this.id, '#######', event)"/>
+          </font></strong> </td>
+        </tr>
+        <tr>
+          <td> Complemento: </td>
+          <td><input name="complemento" type="text" class="input" id="complemento" size="15" />
+            Ex: Apartamento 1054 </td>
+        </tr>
+        <tr>
+          <td><strong>Bairro: </strong></td>
+          <td><strong><font color="#003366">
+            <input name="bairro" type="text" class="input" id="bairro" size="15" />
+          </font></strong></td>
+        </tr>
+        <tr>
+          <td><strong>Cidade: <br />
+          </strong></td>
+          <td><input name="cidade" type="text" class="input" size="15" /></td>
+        </tr>
+        <tr>
+          <td><strong>Estado: </strong></td>
+          <td><select name="estado" class="input"  value="estado" >
+            <option value="<?=$objCliente->estado?>" selected="selected">
+              <?=$objCliente->estado?>
+              </option>
+            <option value="AC" >AC</option>
+            <option value="AL" >AL</option>
+            <option value="AM" >AM</option>
+            <option value="AP" >AP</option>
+            <option value="BA" >BA</option>
+            <option value="CE" >CE</option>
+            <option value="DF" >DF</option>
+            <option value="ES" >ES</option>
+            <option value="GO" >GO</option>
+            <option value="MA" >MA</option>
+            <option value="MG" >MG</option>
+            <option value="MS" >MS</option>
+            <option value="MT" >MT</option>
+            <option value="PA" >PA</option>
+            <option value="PB" >PB</option>
+            <option value="PE" >PE</option>
+            <option value="PI" >PI</option>
+            <option value="PR" >PR</option>
+            <option value="RJ" >RJ</option>
+            <option value="RN" >RN</option>
+            <option value="RO" >RO</option>
+            <option value="RR" >RR</option>
+            <option value="RS" >RS</option>
+            <option value="SC" >SC</option>
+            <option value="SE" >SE</option>
+            <option value="SP" >SP</option>
+            <option value="TO" >TO</option>
+          </select>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>CEP: </strong></td>
+          <td><input name="cep" type="text" class="input" id="cep" size="9" maxlength="9" onKeyUp="mascara(this.value, this.id, '#####-###', event)"/>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Telefone 1: </strong></td>
+          <td>
+              <input name="telefone_1" type="text" class="input" id="telefone_1" size="13" maxlength="13" onKeyUp="mascara(this.value, this.id, '(##)####-####', event)"/>
+            DDD + Telefone Fixo </td>
+        </tr>
+        <tr>
+          <td>Telefone 2: </td>
+          <td>
+              <input name="telefone_2" type="text" class="input" id="telefone_2" size="13" maxlength="13" onKeyUp="mascara(this.value, this.id, '(##)####-####', event)"/>
+            DDD + Celular, ou  Outro. </td>
+        </tr>
+      </table>
+      <div align="left">
+        <input name="Submit" type="submit" class="input" value="Cadastrar" />
+        <br />
+        <br />
+      </div></td>
+  </tr>
+</table>
+	</form>
+<!--- *** Fim Resultado *** --->
+	
+	</td>
+    <td width="180" valign="top"><? 	include ("includes/direita.php"); ?></td>
+  </tr>
+  <tr>
+    <td colspan="3" scope="row"><? 	include ("includes/rodape.php"); ?></td>
+  </tr>
+</table>
+
+</div>
+</body>
